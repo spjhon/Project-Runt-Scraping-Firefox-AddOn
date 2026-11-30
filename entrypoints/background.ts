@@ -358,7 +358,7 @@ export default defineBackground(() => {
                 if (typedMsg.type === 'DATA_READY') {
                   clearTimeout(timeout);
                   browser.runtime.onMessage.removeListener(dataReadyListener);
-                  //void browser.tabs.remove(request.tabId).catch(() => {});
+                  void browser.tabs.remove(request.tabId).catch(() => {});
                   resolve({
                     success: true,
                     requestId: request.requestId,
